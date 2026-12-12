@@ -1,0 +1,146 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Approfondissement — e → i</title><style>
+:root { color-scheme: light; --ink:#233044; --muted:#58677a; --blue:#145da0; --blue-bg:#eaf3fb; --green:#23734a; --green-bg:#edf7f0; --violet:#6842a6; --line:#d7e0e8; --paper:#fff; --page:#f4f7fa; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:900px; margin:32px auto; padding:44px 54px; background:var(--paper); box-shadow:0 5px 24px #25354a14; }
+h1,h2,h3 { line-height:1.25; color:#18324b; }
+h1 { margin:.1em 0 .45em; font-size:2rem; }
+h2 { margin:2em 0 .65em; padding-bottom:.3em; border-bottom:2px solid var(--line); font-size:1.45rem; }
+h3 { margin:1.4em 0 .45em; font-size:1.08rem; }
+p { margin:.6em 0 1em; }
+.lead { color:var(--muted); font-size:1.08rem; }
+.key { display:flex; flex-wrap:wrap; gap:10px 20px; margin:1.2em 0; padding:14px 18px; background:#f6f8fb; border-radius:10px; }
+.key span { white-space:nowrap; }
+.changed { color:var(--blue); font-weight:750; }
+.unchanged { color:var(--green); font-weight:700; }
+.ending { color:var(--violet); font-style:italic; }
+.legend { color:var(--muted); font-size:.92rem; }
+table { width:100%; border-collapse:collapse; margin:1em 0 1.4em; font-size:.97rem; }
+th,td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
+th { background:var(--blue-bg); color:#18324b; }
+tbody tr:nth-child(even) { background:#fafbfd; }
+.example-list li, ul li, ol li { margin:.38em 0; }
+.es { font-weight:650; }
+.fr { color:var(--muted); }
+.rule { border-left:4px solid var(--blue); padding:10px 16px; background:#f5f9fd; margin:1.1em 0; }
+@media (max-width:640px) { main { margin:0; padding:24px 18px; } h1 { font-size:1.65rem; } table { font-size:.88rem; } th,td { padding:7px; } }
+@media print { body { background:#fff; } main { margin:0; padding:0; max-width:none; box-shadow:none; } h2 { break-after:avoid; } table { break-inside:avoid; } }
+
+/* Thème sombre, avec prise en charge du choix système et du réglage manuel. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme:dark; --ink:#e7edf5; --muted:#aebccd; --blue:#83baff; --blue-bg:#20364c; --green:#83d6a5; --violet:#c3a3ff; --line:#39495b; --paper:#151c25; --page:#0d1218; }
+  :root:not([data-theme="light"]) body { background:var(--page); color:var(--ink); }
+  :root:not([data-theme="light"]) main { background:var(--paper); }
+  :root:not([data-theme="light"]) h1,:root:not([data-theme="light"]) h2,:root:not([data-theme="light"]) h3 { color:#e4edf8; }
+  :root:not([data-theme="light"]) th { background:var(--blue-bg); color:#e4edf8; }
+  :root:not([data-theme="light"]) tbody tr:nth-child(even) { background:#1b2531; }
+  :root:not([data-theme="light"]) .key { background:#202a36; }
+  :root:not([data-theme="light"]) .rule,:root:not([data-theme="light"]) .note { background:#1b2b3a; }
+  :root:not([data-theme="light"]) .card { background:#151c25; }
+  :root:not([data-theme="light"]) .card:hover { background:#1b2b3a; border-color:#54799c; }
+  :root:not([data-theme="light"]) .card strong { color:#e4edf8; }
+  :root:not([data-theme="light"]) a { color:#9bcaff; }
+}
+:root[data-theme="dark"] { color-scheme:dark; --ink:#e7edf5; --muted:#aebccd; --blue:#83baff; --blue-bg:#20364c; --green:#83d6a5; --violet:#c3a3ff; --line:#39495b; --paper:#151c25; --page:#0d1218; }
+:root[data-theme="dark"] body { background:var(--page); color:var(--ink); }
+:root[data-theme="dark"] main { background:var(--paper); }
+:root[data-theme="dark"] h1,:root[data-theme="dark"] h2,:root[data-theme="dark"] h3 { color:#e4edf8; }
+:root[data-theme="dark"] th { background:var(--blue-bg); color:#e4edf8; }
+:root[data-theme="dark"] tbody tr:nth-child(even) { background:#1b2531; }
+:root[data-theme="dark"] .key { background:#202a36; }
+:root[data-theme="dark"] .rule,:root[data-theme="dark"] .note { background:#1b2b3a; }
+:root[data-theme="dark"] .card { background:#151c25; }
+:root[data-theme="dark"] .card:hover { background:#1b2b3a; border-color:#54799c; }
+:root[data-theme="dark"] .card strong { color:#e4edf8; }
+:root[data-theme="dark"] a { color:#9bcaff; }
+:root[data-theme="light"] { color-scheme:light; }
+.theme-toggle { position:fixed; z-index:10; top:14px; right:16px; border:1px solid var(--line); border-radius:999px; padding:9px 14px; background:var(--paper); color:var(--ink); font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; cursor:pointer; box-shadow:0 2px 10px #0002; }
+.theme-toggle:hover { filter:brightness(.96); }
+.theme-toggle:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+@media print { .theme-toggle { display:none; } }
+
+
+/* Barre de navigation toujours visible pendant le défilement. */
+body { padding-top:70px; }
+.page-toolbar { position:fixed; z-index:100; top:0; left:0; right:0; min-height:56px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px max(18px, calc((100vw - 920px)/2)); background:var(--paper); border-bottom:1px solid var(--line); box-shadow:0 2px 10px #00000012; }
+.toolbar-back,.toolbar-home { display:inline-flex; align-items:center; min-height:38px; padding:7px 12px; border:1px solid var(--line); border-radius:8px; color:var(--blue); background:transparent; font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; text-decoration:none; }
+.toolbar-back:hover,.toolbar-home:hover { background:var(--blue-bg); }
+.theme-toggle { position:static; top:auto; right:auto; flex:none; box-shadow:none; }
+@media print { body { padding-top:0; } .page-toolbar { display:none; } }
+
+</style></head><body><nav class="page-toolbar" aria-label="Navigation de page"><a class="toolbar-back" href="index.html">← Retour au sommaire</a><button class="theme-toggle" id="theme-toggle" type="button">Mode sombre</button></nav><main>
+<h1>Approfondissement — Le changement e → i</h1>
+<p class="lead">Cette page reprend plus lentement le modèle de <i>pedir</i>. L’objectif est de reconnaître où le radical change, de ne pas confondre ce modèle avec e → ie, et d’automatiser les formes à l’oral.</p>
+<div class="key"><span class="changed">Radical changé : e → i</span><span class="unchanged">Radical conservé : e</span><span class="ending">Terminaison personnelle</span></div>
+<h2>1. Le modèle avec <i>pedir</i></h2>
+<p>Le verbe se décompose en radical et terminaison : <i>ped-ir</i>. Dans certaines personnes, le <i>e</i> du radical devient <i>i</i> : <i>ped-</i> devient <i>pid-</i>. La terminaison reste celle du présent des verbes en <i>-ir</i>.</p>
+<table><thead><tr><th>Personne</th><th>Forme</th><th>Ce qui se passe</th></tr></thead><tbody>
+<tr><td>yo</td><td><span class="changed">pid</span><span class="ending">o</span></td><td>e → i</td></tr>
+<tr><td>tú</td><td><span class="changed">pid</span><span class="ending">es</span></td><td>e → i</td></tr>
+<tr><td>él / ella / usted</td><td><span class="changed">pid</span><span class="ending">e</span></td><td>e → i</td></tr>
+<tr><td>nosotros/as</td><td><span class="unchanged">ped</span><span class="ending">imos</span></td><td>radical conservé</td></tr>
+<tr><td>vosotros/as</td><td><span class="unchanged">ped</span><span class="ending">ís</span></td><td>radical conservé</td></tr>
+<tr><td>ellos / ellas / ustedes</td><td><span class="changed">pid</span><span class="ending">en</span></td><td>e → i</td></tr>
+</tbody></table>
+<p>La série à dire plusieurs fois : <i>pido, pides, pide, pedimos, pedís, piden</i>. Au Mexique, pratique surtout les formes <i>pido, pides, pide, pedimos, piden</i>.</p>
+<h2>2. Pourquoi <i>nosotros</i> garde le e</h2>
+<p>Le changement de radical apparaît dans les formes accentuées du modèle : <i>yo, tú, él/ella/usted, ellos/ellas/ustedes</i>. Dans les formes <i>nosotros/as</i> et <i>vosotros/as</i>, l’accent tonique tombe sur la terminaison, et le radical garde son <i>e</i> : <i>pedimos</i>, <i>pedís</i>.</p>
+<div class="rule"><b>Repère pratique :</b> apprends le contraste par paires : <i>pido / pedimos</i>, <i>pide / pedimos</i>, <i>piden / pedimos</i>. Le changement porte sur la voyelle du radical, jamais sur la terminaison.</div>
+<h2>3. Ne pas confondre e → i et e → ie</h2>
+<table><thead><tr><th>Modèle</th><th>Infinitif</th><th>Forme yo</th><th>Forme nosotros/as</th><th>Exemple</th></tr></thead><tbody>
+<tr><td>e → i</td><td><i>pedir</i></td><td><span class="changed">pido</span></td><td><span class="unchanged">pedimos</span></td><td>Je commande un café.</td></tr>
+<tr><td>e → ie</td><td><i>pensar</i></td><td><span class="changed">pienso</span></td><td><span class="unchanged">pensamos</span></td><td>Je pense au voyage.</td></tr>
+</tbody></table>
+<p>Les deux modèles changent le radical, mais ils ne sont pas interchangeables : <i>pedir → pido</i> (e devient i), alors que <i>pensar → pienso</i> (e devient ie).</p>
+<h2>4. Verbes fréquents de cette famille</h2>
+<table><thead><tr><th>Infinitif</th><th>yo</th><th>Forme él/ella</th><th>Sens courant</th></tr></thead><tbody>
+<tr><td><i>pedir</i></td><td><span class="changed">pido</span></td><td>pide</td><td>demander, commander</td></tr>
+<tr><td><i>servir</i></td><td><span class="changed">sirvo</span></td><td>sirve</td><td>servir</td></tr>
+<tr><td><i>repetir</i></td><td><span class="changed">repito</span></td><td>repite</td><td>répéter</td></tr>
+<tr><td><i>seguir</i></td><td><span class="changed">sigo</span></td><td>sigue</td><td>suivre, continuer</td></tr>
+<tr><td><i>conseguir</i></td><td><span class="changed">consigo</span></td><td>consigue</td><td>obtenir, réussir à</td></tr>
+<tr><td><i>vestirse</i></td><td><span class="changed">me visto</span></td><td>se viste</td><td>s’habiller</td></tr>
+</tbody></table>
+<p><i>Seguir</i> et <i>conseguir</i> ont aussi une particularité d’orthographe à <i>yo</i> : le <i>u</i> de <i>gu</i> disparaît devant <i>o</i> dans <i>sigo, consigo</i>. La forme <i>seguir</i> garde le même changement de radical dans <i>sigues, sigue, siguen</i>.</p>
+<h2>5. Exemples en contexte</h2>
+<ul>
+<li><span class="es">Pido dos tacos y un agua, por favor.</span> <span class="fr">— Je commande deux tacos et une eau, s’il vous plaît.</span></li>
+<li><span class="es">¿Me repites el nombre de la calle?</span> <span class="fr">— Tu peux me répéter le nom de la rue ?</span></li>
+<li><span class="es">Este autobús sirve para llegar al centro.</span> <span class="fr">— Ce bus permet d’arriver au centre.</span></li>
+<li><span class="es">Sigo derecho hasta el semáforo.</span> <span class="fr">— Je continue tout droit jusqu’au feu.</span></li>
+<li><span class="es">¿Consigues un taxi desde aquí?</span> <span class="fr">— Est-ce que tu arrives à trouver un taxi d’ici ?</span></li>
+<li><span class="es">Nos vestimos rápido y salimos.</span> <span class="fr">— Nous nous habillons vite et nous sortons.</span></li>
+</ul>
+<h2>6. Mini-entraînement de rappel</h2>
+<p>Complète à voix haute, puis vérifie avec les réponses. À chaque forme, demande-toi : « Le radical change-t-il ? »</p>
+<ol><li><i>pedir</i> : yo, tú, nosotros, ustedes.</li><li><i>servir</i> : yo, ella, nosotros.</li><li><i>seguir</i> : yo, tú, ellos.</li></ol>
+<h3>Réponses</h3>
+<ol><li><i>pido, pides, pedimos, piden</i>.</li><li><i>sirvo, sirve, servimos</i>.</li><li><i>sigo, sigues, siguen</i>.</li></ol>
+<h2>À retenir</h2>
+<ul><li>Ce modèle concerne principalement les verbes en <b>-ir</b>.</li><li>Le radical change de <b>e</b> en <b>i</b> dans la plupart des personnes : <i>pido, pides, pide, piden</i>.</li><li>À <i>nosotros/as</i> et <i>vosotros/as</i>, le radical garde généralement le <i>e</i> : <i>pedimos, pedís</i>.</li><li>Pour ce groupe, pense au contraste sonore et visuel <i>pido / pedimos</i>.</li></ul>
+</main>
+<script>
+(()=>{
+  const root=document.documentElement;
+  const key='spanish-lessons-theme';
+  let saved=null;
+  try { saved=localStorage.getItem(key); } catch(e) {}
+  if(saved==='dark'||saved==='light') root.dataset.theme=saved;
+  const button=document.getElementById('theme-toggle');
+  const label=()=>{
+    const dark=root.dataset.theme ? root.dataset.theme==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    button.textContent=dark?'☀️ Mode clair':'🌙 Mode sombre';
+    button.setAttribute('aria-label',dark?'Activer le thème clair':'Activer le thème sombre');
+    button.setAttribute('aria-pressed',String(dark));
+  };
+  label();
+  button.addEventListener('click',()=>{
+    const dark=root.dataset.theme ? root.dataset.theme==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const next=dark?'light':'dark';
+    root.dataset.theme=next;
+    try { localStorage.setItem(key,next); } catch(e) {}
+    label();
+  });
+})();
+</script>
+</body></html>

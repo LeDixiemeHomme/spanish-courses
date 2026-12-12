@@ -1,0 +1,95 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leçon 5 — Le subjonctif présent</title><style>
+:root{color-scheme:light;--ink:#233044;--muted:#58677a;--blue:#145da0;--blue-bg:#eaf3fb;--green:#23734a;--violet:#6842a6;--line:#d7e0e8;--paper:#fff;--page:#f4f7fa}*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:920px;margin:32px auto;padding:44px 54px;background:var(--paper);box-shadow:0 5px 24px #25354a14}h1,h2,h3{line-height:1.25;color:#18324b}h1{font-size:2rem;margin:.1em 0 .45em}h2{font-size:1.45rem;margin:2em 0 .65em;padding-bottom:.3em;border-bottom:2px solid var(--line)}h3{font-size:1.08rem;margin:1.4em 0 .45em}p{margin:.6em 0 1em}.lead{color:var(--muted);font-size:1.08rem}.key{display:flex;flex-wrap:wrap;gap:10px 20px;margin:1.2em 0;padding:14px 18px;background:#f6f8fb;border-radius:10px}.changed{color:var(--blue);font-weight:750}.unchanged{color:var(--green);font-weight:700}.ending{color:var(--violet);font-style:italic}.legend{color:var(--muted);font-size:.92rem}table{width:100%;border-collapse:collapse;margin:1em 0 1.4em;font-size:.96rem}th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}th{background:var(--blue-bg);color:#18324b}tbody tr:nth-child(even){background:#fafbfd}li{margin:.35em 0}.es{font-weight:650}.fr{color:var(--muted)}.rule{border-left:4px solid var(--blue);padding:10px 16px;background:#f5f9fd;margin:1.1em 0}.lesson{break-inside:avoid}@media(max-width:640px){main{margin:0;padding:24px 18px}h1{font-size:1.65rem}table{font-size:.87rem}th,td{padding:7px}}@media print{body{background:white}main{margin:0;padding:0;max-width:none;box-shadow:none}h2{break-after:avoid}}
+
+/* Thème sombre, avec prise en charge du choix système et du réglage manuel. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme:dark; --ink:#e7edf5; --muted:#aebccd; --blue:#83baff; --blue-bg:#20364c; --green:#83d6a5; --violet:#c3a3ff; --line:#39495b; --paper:#151c25; --page:#0d1218; }
+  :root:not([data-theme="light"]) body { background:var(--page); color:var(--ink); }
+  :root:not([data-theme="light"]) main { background:var(--paper); }
+  :root:not([data-theme="light"]) h1,:root:not([data-theme="light"]) h2,:root:not([data-theme="light"]) h3 { color:#e4edf8; }
+  :root:not([data-theme="light"]) th { background:var(--blue-bg); color:#e4edf8; }
+  :root:not([data-theme="light"]) tbody tr:nth-child(even) { background:#1b2531; }
+  :root:not([data-theme="light"]) .key { background:#202a36; }
+  :root:not([data-theme="light"]) .rule,:root:not([data-theme="light"]) .note { background:#1b2b3a; }
+  :root:not([data-theme="light"]) .card { background:#151c25; }
+  :root:not([data-theme="light"]) .card:hover { background:#1b2b3a; border-color:#54799c; }
+  :root:not([data-theme="light"]) .card strong { color:#e4edf8; }
+  :root:not([data-theme="light"]) a { color:#9bcaff; }
+}
+:root[data-theme="dark"] { color-scheme:dark; --ink:#e7edf5; --muted:#aebccd; --blue:#83baff; --blue-bg:#20364c; --green:#83d6a5; --violet:#c3a3ff; --line:#39495b; --paper:#151c25; --page:#0d1218; }
+:root[data-theme="dark"] body { background:var(--page); color:var(--ink); }
+:root[data-theme="dark"] main { background:var(--paper); }
+:root[data-theme="dark"] h1,:root[data-theme="dark"] h2,:root[data-theme="dark"] h3 { color:#e4edf8; }
+:root[data-theme="dark"] th { background:var(--blue-bg); color:#e4edf8; }
+:root[data-theme="dark"] tbody tr:nth-child(even) { background:#1b2531; }
+:root[data-theme="dark"] .key { background:#202a36; }
+:root[data-theme="dark"] .rule,:root[data-theme="dark"] .note { background:#1b2b3a; }
+:root[data-theme="dark"] .card { background:#151c25; }
+:root[data-theme="dark"] .card:hover { background:#1b2b3a; border-color:#54799c; }
+:root[data-theme="dark"] .card strong { color:#e4edf8; }
+:root[data-theme="dark"] a { color:#9bcaff; }
+:root[data-theme="light"] { color-scheme:light; }
+.theme-toggle { position:fixed; z-index:10; top:14px; right:16px; border:1px solid var(--line); border-radius:999px; padding:9px 14px; background:var(--paper); color:var(--ink); font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; cursor:pointer; box-shadow:0 2px 10px #0002; }
+.theme-toggle:hover { filter:brightness(.96); }
+.theme-toggle:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+@media print { .theme-toggle { display:none; } }
+
+
+/* Barre de navigation toujours visible pendant le défilement. */
+body { padding-top:70px; }
+.page-toolbar { position:fixed; z-index:100; top:0; left:0; right:0; min-height:56px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px max(18px, calc((100vw - 920px)/2)); background:var(--paper); border-bottom:1px solid var(--line); box-shadow:0 2px 10px #00000012; }
+.toolbar-back,.toolbar-home { display:inline-flex; align-items:center; min-height:38px; padding:7px 12px; border:1px solid var(--line); border-radius:8px; color:var(--blue); background:transparent; font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; text-decoration:none; }
+.toolbar-back:hover,.toolbar-home:hover { background:var(--blue-bg); }
+.theme-toggle { position:static; top:auto; right:auto; flex:none; box-shadow:none; }
+@media print { body { padding-top:0; } .page-toolbar { display:none; } }
+
+
+.lesson-nav { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:3em 0 1em; padding-top:20px; border-top:2px solid var(--line); }
+.lesson-nav-link,.lesson-nav-disabled { display:flex; flex-direction:column; justify-content:center; min-height:68px; padding:12px 16px; border:1px solid var(--line); border-radius:10px; text-decoration:none; }
+.lesson-nav-link { background:var(--blue-bg); color:var(--blue); font-weight:650; }
+.lesson-nav-link:hover { filter:brightness(.96); }
+.lesson-nav-disabled { color:var(--muted); background:#f6f8fb; opacity:.72; }
+.lesson-nav-next { text-align:right; align-items:flex-end; }
+@media(max-width:640px) { .lesson-nav { grid-template-columns:1fr; } .lesson-nav-next { text-align:left; align-items:flex-start; } }
+@media print { .lesson-nav { display:none; } }
+:root[data-theme="dark"] .lesson-nav-disabled { background:#1b2531; }
+@media(prefers-color-scheme:dark) { :root:not([data-theme="light"]) .lesson-nav-disabled { background:#1b2531; } }
+
+
+/* Navigation des leçons compacte et toujours accessible en bas de l’écran. */
+body { padding-bottom:68px; }
+.lesson-nav { position:fixed; z-index:90; left:0; right:0; bottom:0; width:100%; display:flex; grid-template-columns:none; align-items:center; justify-content:space-between; gap:12px; margin:0; padding:8px max(16px, calc((100vw - 920px)/2)); border-top:1px solid var(--line); background:var(--paper); box-shadow:0 -2px 10px #00000012; }
+.lesson-nav-link,.lesson-nav-disabled { display:inline-flex; flex-direction:row; align-items:center; justify-content:center; min-height:38px; max-width:48%; padding:7px 12px; border-radius:8px; font-size:14px; line-height:1.2; }
+.lesson-nav-link { white-space:nowrap; }
+.lesson-nav-next { text-align:center; align-items:center; }
+.lesson-nav-disabled { background:#f6f8fb; }
+:root[data-theme="dark"] .lesson-nav-disabled { background:#1b2531; }
+@media(prefers-color-scheme:dark) { :root:not([data-theme="light"]) .lesson-nav-disabled { background:#1b2531; } }
+@media(max-width:640px) { .lesson-nav { display:flex; grid-template-columns:none; gap:8px; padding:7px 12px; } .lesson-nav-link,.lesson-nav-disabled { min-height:36px; max-width:49%; padding:7px 10px; font-size:13px; } .lesson-nav-next { text-align:center; align-items:center; } }
+
+</style></head><body><nav class="page-toolbar" aria-label="Navigation de page"><a class="toolbar-back" href="index.html">← Retour au sommaire</a><button class="theme-toggle" id="theme-toggle" type="button">Mode sombre</button></nav><main><h1>Leçon 5 — Le subjonctif présent</h1><p class="lead">Former le subjonctif, mémoriser ses formes irrégulières et le distinguer de l’indicatif dans des phrases courantes.</p><div class="key"><span class="changed">Radical ou forme irrégulière</span><span class="unchanged">Forme régulière / radical conservé</span><span class="ending">Terminaison</span></div><p class="legend">Les couleurs distinguent les formes à repérer. Au Mexique, on emploie surtout <i>ustedes</i> ; <i>vosotros/as</i> est principalement utilisé en Espagne.</p><section class="lesson"><h2>1. Former le subjonctif présent régulier</h2><p>Le subjonctif apparaît dans une proposition dépendante après certaines expressions de souhait, nécessité, émotion ou doute. Pour le former, pars souvent de la forme <i>yo</i> du présent, enlève le <i>-o</i>, puis ajoute les terminaisons inversées : verbes en <i>-ar</i> → <i>-e</i> ; verbes en <i>-er/-ir</i> → <i>-a</i>.</p><table><thead><tr><th>Personne</th><th>hablar</th><th>comer</th><th>vivir</th></tr></thead><tbody><tr><td>yo</td><td>hable</td><td>coma</td><td>viva</td></tr><tr><td>tú</td><td>hables</td><td>comas</td><td>vivas</td></tr><tr><td>él/ella/usted</td><td>hable</td><td>coma</td><td>viva</td></tr><tr><td>nosotros/as</td><td>hablemos</td><td>comamos</td><td>vivamos</td></tr><tr><td>vosotros/as</td><td>habléis</td><td>comáis</td><td>viváis</td></tr><tr><td>ellos/ustedes</td><td>hablen</td><td>coman</td><td>vivan</td></tr></tbody></table><ul><li><span class="es">Quiero que hables despacio.</span> <span class="fr">— Je veux que tu parles lentement.</span></li><li><span class="es">Es importante que comamos antes.</span> <span class="fr">— Il est important que nous mangions avant.</span></li><li><span class="es">Espero que vivan una buena experiencia.</span> <span class="fr">— J’espère qu’ils vivront une belle expérience.</span></li></ul></section><section class="lesson"><h2>2. Formes irrégulières fréquentes</h2><p>Certains verbes ont une forme irrégulière au subjonctif. Les cinq formes souvent mémorisées ensemble sont <i>dar, estar, ir, saber, ser</i>. Les formes <i>yo</i> au présent donnent souvent le radical du subjonctif pour les verbes en <i>-go</i>.</p><table><thead><tr><th>Personne</th><th>dar</th><th>estar</th><th>ir</th><th>saber</th><th>ser</th></tr></thead><tbody><tr><td>yo</td><td>dé</td><td>esté</td><td>vaya</td><td>sepa</td><td>sea</td></tr><tr><td>tú</td><td>des</td><td>estés</td><td>vayas</td><td>sepas</td><td>seas</td></tr><tr><td>él/ella/usted</td><td>dé</td><td>esté</td><td>vaya</td><td>sepa</td><td>sea</td></tr><tr><td>nosotros/as</td><td>demos</td><td>estemos</td><td>vayamos</td><td>sepamos</td><td>seamos</td></tr><tr><td>vosotros/as</td><td>deis</td><td>estéis</td><td>vayáis</td><td>sepáis</td><td>seáis</td></tr><tr><td>ellos/ustedes</td><td>den</td><td>estén</td><td>vayan</td><td>sepan</td><td>sean</td></tr></tbody></table><ul><li><span class="es">Quiero que me des la dirección.</span> <span class="fr">— Je veux que tu me donnes l’adresse.</span></li><li><span class="es">Ojalá que estén abiertos.</span> <span class="fr">— Pourvu qu’ils soient ouverts.</span></li><li><span class="es">Es mejor que vayamos temprano.</span> <span class="fr">— Il vaut mieux que nous y allions tôt.</span></li><li><span class="es">No creo que sea caro.</span> <span class="fr">— Je ne crois pas que ce soit cher.</span></li></ul></section><section class="lesson"><h2>3. Changements de radical au subjonctif</h2><p>Les verbes à alternance gardent souvent leur changement de radical au subjonctif. Pour les verbes en <i>-ir</i>, les formes <i>nosotros/as</i> et <i>vosotros/as</i> peuvent présenter une alternance réduite : <i>e → i</i> ou <i>o → u</i>.</p><table><thead><tr><th>Infinitif</th><th>yo</th><th>tú</th><th>nosotros/as</th><th>ustedes</th></tr></thead><tbody><tr><td>pensar</td><td>piense</td><td>pienses</td><td>pensemos</td><td>piensen</td></tr><tr><td>poder</td><td>pueda</td><td>puedas</td><td>podamos</td><td>puedan</td></tr><tr><td>pedir</td><td>pida</td><td>pidas</td><td>pidamos</td><td>pidan</td></tr><tr><td>dormir</td><td>duerma</td><td>duermas</td><td>durmamos</td><td>duerman</td></tr></tbody></table><ul><li><span class="es">Quiero que pienses en la ruta.</span> <span class="fr">— Je veux que tu réfléchisses à l’itinéraire.</span></li><li><span class="es">Es posible que podamos pagar en efectivo.</span> <span class="fr">— Il est possible que nous puissions payer en espèces.</span></li><li><span class="es">Prefiero que pidan la cuenta ahora.</span> <span class="fr">— Je préfère qu’ils demandent l’addition maintenant.</span></li><li><span class="es">Ojalá que durmamos bien.</span> <span class="fr">— Pourvu que nous dormions bien.</span></li></ul></section><section class="lesson"><h2>4. Indicatif ou subjonctif ?</h2><p>On emploie généralement l’indicatif pour présenter une information comme réelle ou affirmée. Le subjonctif vient souvent après une expression qui présente une volonté, une émotion, un doute, une nécessité ou un jugement, lorsqu’il y a un sujet différent dans la proposition dépendante.</p><table><thead><tr><th>Idée</th><th>Construction</th><th>Exemple</th></tr></thead><tbody><tr><td>Certitude / affirmation</td><td>indicatif</td><td>Sé que está aquí. — Je sais qu’il est ici.</td></tr><tr><td>Souhait</td><td>querer que + subjonctif</td><td>Quiero que vengas. — Je veux que tu viennes.</td></tr><tr><td>Nécessité</td><td>es necesario que + subjonctif</td><td>Es necesario que esperemos. — Il faut que nous attendions.</td></tr><tr><td>Doute / négation</td><td>no creer que + subjonctif</td><td>No creo que cueste tanto. — Je ne crois pas que ça coûte autant.</td></tr><tr><td>Même sujet</td><td>infinitif souvent</td><td>Quiero descansar. — Je veux me reposer.</td></tr></tbody></table><ul><li><span class="es">Creo que el taxi está afuera.</span> <span class="fr">— Je crois que le taxi est dehors.</span></li><li><span class="es">No creo que el taxi esté afuera.</span> <span class="fr">— Je ne crois pas que le taxi soit dehors.</span></li><li><span class="es">Espero que tengas buen viaje.</span> <span class="fr">— J’espère que tu feras bon voyage.</span></li></ul></section><h2>Repères d’usage</h2><ul><li>Le subjonctif n’est pas déclenché par un mot isolé de façon mécanique : observe le sens de la phrase et les sujets.</li><li>Après <i>quiero que</i>, <i>espero que</i>, <i>es importante que</i> et <i>ojalá que</i>, le subjonctif est très fréquent.</li><li>Si le sujet est le même, on emploie souvent l’infinitif : <i>Quiero salir</i> (« Je veux sortir »), mais <i>Quiero que salgas</i> (« Je veux que tu sortes »).</li></ul><h2>Entraînement oral</h2><ol><li>Récite les formes de <i>ser</i> et <i>ir</i> au subjonctif.</li><li>Complète oralement : <i>Quiero que tú ___ (venir)</i> ; <i>Es importante que nosotros ___ (llegar)</i>.</li><li>Compare : <i>Creo que está abierto</i> / <i>No creo que esté abierto</i>.</li></ol><nav class="lesson-nav" aria-label="Navigation entre les leçons"><a class="lesson-nav-link" href="04-futur-et-conditionnel.html" aria-label="Leçon 4 — Futur et conditionnel">← Précédente</a><a class="lesson-nav-link lesson-nav-next" href="06-formes-et-tournures-courantes.html" aria-label="Leçon 6 — Gérondif, participes et tournures">Suivante →</a></nav>
+</main><script>
+(()=>{
+  const root=document.documentElement;
+  const key='spanish-lessons-theme';
+  let saved=null;
+  try { saved=localStorage.getItem(key); } catch(e) {}
+  if(saved==='dark'||saved==='light') root.dataset.theme=saved;
+  const button=document.getElementById('theme-toggle');
+  const label=()=>{
+    const dark=root.dataset.theme ? root.dataset.theme==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    button.textContent=dark?'☀️ Mode clair':'🌙 Mode sombre';
+    button.setAttribute('aria-label',dark?'Activer le thème clair':'Activer le thème sombre');
+    button.setAttribute('aria-pressed',String(dark));
+  };
+  label();
+  button.addEventListener('click',()=>{
+    const dark=root.dataset.theme ? root.dataset.theme==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const next=dark?'light':'dark';
+    root.dataset.theme=next;
+    try { localStorage.setItem(key,next); } catch(e) {}
+    label();
+  });
+})();
+</script>
+</body></html>

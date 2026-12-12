@@ -1,0 +1,95 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leçon 4 — Futur, projets et conditionnel</title><style>
+:root{color-scheme:light;--ink:#233044;--muted:#58677a;--blue:#145da0;--blue-bg:#eaf3fb;--green:#23734a;--violet:#6842a6;--line:#d7e0e8;--paper:#fff;--page:#f4f7fa}*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:920px;margin:32px auto;padding:44px 54px;background:var(--paper);box-shadow:0 5px 24px #25354a14}h1,h2,h3{line-height:1.25;color:#18324b}h1{font-size:2rem;margin:.1em 0 .45em}h2{font-size:1.45rem;margin:2em 0 .65em;padding-bottom:.3em;border-bottom:2px solid var(--line)}h3{font-size:1.08rem;margin:1.4em 0 .45em}p{margin:.6em 0 1em}.lead{color:var(--muted);font-size:1.08rem}.key{display:flex;flex-wrap:wrap;gap:10px 20px;margin:1.2em 0;padding:14px 18px;background:#f6f8fb;border-radius:10px}.changed{color:var(--blue);font-weight:750}.unchanged{color:var(--green);font-weight:700}.ending{color:var(--violet);font-style:italic}.legend{color:var(--muted);font-size:.92rem}table{width:100%;border-collapse:collapse;margin:1em 0 1.4em;font-size:.96rem}th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}th{background:var(--blue-bg);color:#18324b}tbody tr:nth-child(even){background:#fafbfd}li{margin:.35em 0}.es{font-weight:650}.fr{color:var(--muted)}.rule{border-left:4px solid var(--blue);padding:10px 16px;background:#f5f9fd;margin:1.1em 0}.lesson{break-inside:avoid}@media(max-width:640px){main{margin:0;padding:24px 18px}h1{font-size:1.65rem}table{font-size:.87rem}th,td{padding:7px}}@media print{body{background:white}main{margin:0;padding:0;max-width:none;box-shadow:none}h2{break-after:avoid}}
+
+/* Thème sombre, avec prise en charge du choix système et du réglage manuel. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme:dark; --ink:#e7edf5; --muted:#aebccd; --blue:#83baff; --blue-bg:#20364c; --green:#83d6a5; --violet:#c3a3ff; --line:#39495b; --paper:#151c25; --page:#0d1218; }
+  :root:not([data-theme="light"]) body { background:var(--page); color:var(--ink); }
+  :root:not([data-theme="light"]) main { background:var(--paper); }
+  :root:not([data-theme="light"]) h1,:root:not([data-theme="light"]) h2,:root:not([data-theme="light"]) h3 { color:#e4edf8; }
+  :root:not([data-theme="light"]) th { background:var(--blue-bg); color:#e4edf8; }
+  :root:not([data-theme="light"]) tbody tr:nth-child(even) { background:#1b2531; }
+  :root:not([data-theme="light"]) .key { background:#202a36; }
+  :root:not([data-theme="light"]) .rule,:root:not([data-theme="light"]) .note { background:#1b2b3a; }
+  :root:not([data-theme="light"]) .card { background:#151c25; }
+  :root:not([data-theme="light"]) .card:hover { background:#1b2b3a; border-color:#54799c; }
+  :root:not([data-theme="light"]) .card strong { color:#e4edf8; }
+  :root:not([data-theme="light"]) a { color:#9bcaff; }
+}
+:root[data-theme="dark"] { color-scheme:dark; --ink:#e7edf5; --muted:#aebccd; --blue:#83baff; --blue-bg:#20364c; --green:#83d6a5; --violet:#c3a3ff; --line:#39495b; --paper:#151c25; --page:#0d1218; }
+:root[data-theme="dark"] body { background:var(--page); color:var(--ink); }
+:root[data-theme="dark"] main { background:var(--paper); }
+:root[data-theme="dark"] h1,:root[data-theme="dark"] h2,:root[data-theme="dark"] h3 { color:#e4edf8; }
+:root[data-theme="dark"] th { background:var(--blue-bg); color:#e4edf8; }
+:root[data-theme="dark"] tbody tr:nth-child(even) { background:#1b2531; }
+:root[data-theme="dark"] .key { background:#202a36; }
+:root[data-theme="dark"] .rule,:root[data-theme="dark"] .note { background:#1b2b3a; }
+:root[data-theme="dark"] .card { background:#151c25; }
+:root[data-theme="dark"] .card:hover { background:#1b2b3a; border-color:#54799c; }
+:root[data-theme="dark"] .card strong { color:#e4edf8; }
+:root[data-theme="dark"] a { color:#9bcaff; }
+:root[data-theme="light"] { color-scheme:light; }
+.theme-toggle { position:fixed; z-index:10; top:14px; right:16px; border:1px solid var(--line); border-radius:999px; padding:9px 14px; background:var(--paper); color:var(--ink); font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; cursor:pointer; box-shadow:0 2px 10px #0002; }
+.theme-toggle:hover { filter:brightness(.96); }
+.theme-toggle:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+@media print { .theme-toggle { display:none; } }
+
+
+/* Barre de navigation toujours visible pendant le défilement. */
+body { padding-top:70px; }
+.page-toolbar { position:fixed; z-index:100; top:0; left:0; right:0; min-height:56px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px max(18px, calc((100vw - 920px)/2)); background:var(--paper); border-bottom:1px solid var(--line); box-shadow:0 2px 10px #00000012; }
+.toolbar-back,.toolbar-home { display:inline-flex; align-items:center; min-height:38px; padding:7px 12px; border:1px solid var(--line); border-radius:8px; color:var(--blue); background:transparent; font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; text-decoration:none; }
+.toolbar-back:hover,.toolbar-home:hover { background:var(--blue-bg); }
+.theme-toggle { position:static; top:auto; right:auto; flex:none; box-shadow:none; }
+@media print { body { padding-top:0; } .page-toolbar { display:none; } }
+
+
+.lesson-nav { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:3em 0 1em; padding-top:20px; border-top:2px solid var(--line); }
+.lesson-nav-link,.lesson-nav-disabled { display:flex; flex-direction:column; justify-content:center; min-height:68px; padding:12px 16px; border:1px solid var(--line); border-radius:10px; text-decoration:none; }
+.lesson-nav-link { background:var(--blue-bg); color:var(--blue); font-weight:650; }
+.lesson-nav-link:hover { filter:brightness(.96); }
+.lesson-nav-disabled { color:var(--muted); background:#f6f8fb; opacity:.72; }
+.lesson-nav-next { text-align:right; align-items:flex-end; }
+@media(max-width:640px) { .lesson-nav { grid-template-columns:1fr; } .lesson-nav-next { text-align:left; align-items:flex-start; } }
+@media print { .lesson-nav { display:none; } }
+:root[data-theme="dark"] .lesson-nav-disabled { background:#1b2531; }
+@media(prefers-color-scheme:dark) { :root:not([data-theme="light"]) .lesson-nav-disabled { background:#1b2531; } }
+
+
+/* Navigation des leçons compacte et toujours accessible en bas de l’écran. */
+body { padding-bottom:68px; }
+.lesson-nav { position:fixed; z-index:90; left:0; right:0; bottom:0; width:100%; display:flex; grid-template-columns:none; align-items:center; justify-content:space-between; gap:12px; margin:0; padding:8px max(16px, calc((100vw - 920px)/2)); border-top:1px solid var(--line); background:var(--paper); box-shadow:0 -2px 10px #00000012; }
+.lesson-nav-link,.lesson-nav-disabled { display:inline-flex; flex-direction:row; align-items:center; justify-content:center; min-height:38px; max-width:48%; padding:7px 12px; border-radius:8px; font-size:14px; line-height:1.2; }
+.lesson-nav-link { white-space:nowrap; }
+.lesson-nav-next { text-align:center; align-items:center; }
+.lesson-nav-disabled { background:#f6f8fb; }
+:root[data-theme="dark"] .lesson-nav-disabled { background:#1b2531; }
+@media(prefers-color-scheme:dark) { :root:not([data-theme="light"]) .lesson-nav-disabled { background:#1b2531; } }
+@media(max-width:640px) { .lesson-nav { display:flex; grid-template-columns:none; gap:8px; padding:7px 12px; } .lesson-nav-link,.lesson-nav-disabled { min-height:36px; max-width:49%; padding:7px 10px; font-size:13px; } .lesson-nav-next { text-align:center; align-items:center; } }
+
+</style></head><body><nav class="page-toolbar" aria-label="Navigation de page"><a class="toolbar-back" href="index.html">← Retour au sommaire</a><button class="theme-toggle" id="theme-toggle" type="button">Mode sombre</button></nav><main><h1>Leçon 4 — Futur, projets et conditionnel</h1><p class="lead">Former le futur et le conditionnel, reconnaître leurs radicaux irréguliers et parler naturellement de projets.</p><div class="key"><span class="changed">Radical ou forme irrégulière</span><span class="unchanged">Forme régulière / radical conservé</span><span class="ending">Terminaison</span></div><p class="legend">Les couleurs distinguent les formes à repérer. Au Mexique, on emploie surtout <i>ustedes</i> ; <i>vosotros/as</i> est principalement utilisé en Espagne.</p><section class="lesson"><h2>1. Futur simple</h2><p>Le futur simple se forme en ajoutant les terminaisons au verbe entier à l’infinitif. Les verbes irréguliers gardent les mêmes terminaisons, mais modifient leur radical.</p><table><thead><tr><th>Personne</th><th>hablar</th><th>comer</th><th>vivir</th></tr></thead><tbody><tr><td>yo</td><td>hablaré</td><td>comeré</td><td>viviré</td></tr><tr><td>tú</td><td>hablarás</td><td>comerás</td><td>vivirás</td></tr><tr><td>él/ella/usted</td><td>hablará</td><td>comerá</td><td>vivirá</td></tr><tr><td>nosotros/as</td><td>hablaremos</td><td>comeremos</td><td>viviremos</td></tr><tr><td>vosotros/as</td><td>hablaréis</td><td>comeréis</td><td>viviréis</td></tr><tr><td>ellos/ustedes</td><td>hablarán</td><td>comerán</td><td>vivirán</td></tr></tbody></table><table><thead><tr><th>Infinitif</th><th>Radical futur</th><th>yo</th></tr></thead><tbody><tr><td>tener</td><td>tendr-</td><td>tendré</td></tr><tr><td>venir</td><td>vendr-</td><td>vendré</td></tr><tr><td>poder</td><td>podr-</td><td>podré</td></tr><tr><td>poner</td><td>pondr-</td><td>pondré</td></tr><tr><td>salir</td><td>saldr-</td><td>saldré</td></tr><tr><td>hacer</td><td>har-</td><td>haré</td></tr><tr><td>decir</td><td>dir-</td><td>diré</td></tr><tr><td>querer</td><td>querr-</td><td>querré</td></tr><tr><td>saber</td><td>sabr-</td><td>sabré</td></tr><tr><td>haber</td><td>habr-</td><td>habrá</td></tr></tbody></table><ul><li><span class="es">Mañana iremos al museo.</span> <span class="fr">— Demain, nous irons au musée.</span></li><li><span class="es">¿Podrás venir a las seis?</span> <span class="fr">— Pourras-tu venir à six heures ?</span></li><li><span class="es">Tendré señal en el centro.</span> <span class="fr">— J’aurai du réseau dans le centre.</span></li></ul></section><section class="lesson"><h2>2. Conditionnel</h2><p>Le conditionnel utilise les mêmes radicaux irréguliers que le futur, avec les terminaisons <i>-ía, -ías, -ía, -íamos, -íais, -ían</i>. Il sert à formuler une demande polie, une hypothèse ou un futur vu depuis le passé.</p><table><thead><tr><th>Personne</th><th>hablar</th><th>tener</th><th>poder</th></tr></thead><tbody><tr><td>yo</td><td>hablaría</td><td>tendría</td><td>podría</td></tr><tr><td>tú</td><td>hablarías</td><td>tendrías</td><td>podrías</td></tr><tr><td>él/ella/usted</td><td>hablaría</td><td>tendría</td><td>podría</td></tr><tr><td>nosotros/as</td><td>hablaríamos</td><td>tendríamos</td><td>podríamos</td></tr><tr><td>vosotros/as</td><td>hablaríais</td><td>tendríais</td><td>podríais</td></tr><tr><td>ellos/ustedes</td><td>hablarían</td><td>tendrían</td><td>podrían</td></tr></tbody></table><ul><li><span class="es">¿Podría traerme la cuenta, por favor?</span> <span class="fr">— Pourriez-vous m’apporter l’addition, s’il vous plaît ?</span></li><li><span class="es">Yo probaría ese platillo.</span> <span class="fr">— Moi, je goûterais ce plat.</span></li><li><span class="es">Dijo que vendría más tarde.</span> <span class="fr">— Il/elle a dit qu’il/elle viendrait plus tard.</span></li></ul></section><section class="lesson"><h2>3. Présent, futur ou ir a + infinitif pour les projets</h2><p>Pour parler d’un projet, l’espagnol parlé utilise très souvent <i>ir a + infinitif</i>. Le présent peut aussi exprimer un arrangement déjà prévu ; le futur simple est fréquent pour une prédiction, une promesse ou un ton plus neutre/formel.</p><table><thead><tr><th>Personne</th><th>ir au présent</th></tr></thead><tbody><tr><td>yo</td><td>voy</td></tr><tr><td>tú</td><td>vas</td></tr><tr><td>él / ella / usted</td><td>va</td></tr><tr><td>nosotros/as</td><td>vamos</td></tr><tr><td>vosotros/as</td><td>vais</td></tr><tr><td>ellos / ellas / ustedes</td><td>van</td></tr></tbody></table><ul><li><span class="es">Voy a tomar un taxi.</span> <span class="fr">— Je vais prendre un taxi.</span></li><li><span class="es">Mañana visitamos el museo.</span> <span class="fr">— Demain, nous visitons le musée.</span></li><li><span class="es">Te llamaré cuando llegue.</span> <span class="fr">— Je t’appellerai quand j’arriverai.</span></li></ul></section><section class="lesson"><h2>4. Conditionnel passé</h2><p>Il se forme avec le conditionnel de <i>haber</i> et un participe passé. Il exprime une action qui aurait eu lieu, souvent sous une condition implicite ou explicite.</p><table><thead><tr><th>Personne</th><th>haber au conditionnel</th><th>Exemple avec llegar</th></tr></thead><tbody><tr><td>yo</td><td>habría</td><td>habría llegado</td></tr><tr><td>tú</td><td>habrías</td><td>habrías llegado</td></tr><tr><td>él/ella/usted</td><td>habría</td><td>habría llegado</td></tr><tr><td>nosotros/as</td><td>habríamos</td><td>habríamos llegado</td></tr><tr><td>vosotros/as</td><td>habríais</td><td>habríais llegado</td></tr><tr><td>ellos/ustedes</td><td>habrían</td><td>habrían llegado</td></tr></tbody></table><ul><li><span class="es">Habríamos tomado el autobús, pero ya no había servicio.</span> <span class="fr">— Nous aurions pris le bus, mais le service était déjà terminé.</span></li><li><span class="es">¿Habrías venido conmigo?</span> <span class="fr">— Serais-tu venu avec moi ?</span></li><li><span class="es">Con más tiempo, habría visitado Oaxaca.</span> <span class="fr">— Avec plus de temps, j’aurais visité Oaxaca.</span></li></ul></section><h2>Entraînement oral</h2><ol><li>Récite les radicaux de futur : <i>tener, poder, hacer, decir</i>.</li><li>Transforme oralement une demande directe en demande polie avec le conditionnel.</li><li>Exprime un projet de voyage avec <i>ir a + infinitif</i>, puis une prédiction avec le futur.</li></ol><nav class="lesson-nav" aria-label="Navigation entre les leçons"><a class="lesson-nav-link" href="03-temps-du-passe.html" aria-label="Leçon 3 — Temps du passé">← Précédente</a><a class="lesson-nav-link lesson-nav-next" href="05-subjonctif-et-modes.html" aria-label="Leçon 5 — Subjonctif et modes">Suivante →</a></nav>
+</main><script>
+(()=>{
+  const root=document.documentElement;
+  const key='spanish-lessons-theme';
+  let saved=null;
+  try { saved=localStorage.getItem(key); } catch(e) {}
+  if(saved==='dark'||saved==='light') root.dataset.theme=saved;
+  const button=document.getElementById('theme-toggle');
+  const label=()=>{
+    const dark=root.dataset.theme ? root.dataset.theme==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    button.textContent=dark?'☀️ Mode clair':'🌙 Mode sombre';
+    button.setAttribute('aria-label',dark?'Activer le thème clair':'Activer le thème sombre');
+    button.setAttribute('aria-pressed',String(dark));
+  };
+  label();
+  button.addEventListener('click',()=>{
+    const dark=root.dataset.theme ? root.dataset.theme==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const next=dark?'light':'dark';
+    root.dataset.theme=next;
+    try { localStorage.setItem(key,next); } catch(e) {}
+    label();
+  });
+})();
+</script>
+</body></html>

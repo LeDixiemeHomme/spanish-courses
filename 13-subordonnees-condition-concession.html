@@ -1,0 +1,107 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leçon D — Condition, concession et conséquence</title><style>
+:root{color-scheme:light;--ink:#233044;--muted:#58677a;--blue:#145da0;--blue-bg:#eaf3fb;--green:#23734a;--violet:#6842a6;--line:#d7e0e8;--paper:#fff;--page:#f4f7fa}*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:920px;margin:32px auto;padding:44px 54px;background:var(--paper);box-shadow:0 5px 24px #25354a14}h1,h2,h3{line-height:1.25;color:#18324b}h1{font-size:2rem;margin:.1em 0 .45em}h2{font-size:1.45rem;margin:2em 0 .65em;padding-bottom:.3em;border-bottom:2px solid var(--line)}h3{font-size:1.08rem;margin:1.4em 0 .45em}p{margin:.6em 0 1em}.lead{color:var(--muted);font-size:1.08rem}.key{display:flex;flex-wrap:wrap;gap:10px 20px;margin:1.2em 0;padding:14px 18px;background:#f6f8fb;border-radius:10px}.changed{color:var(--blue);font-weight:750}.unchanged{color:var(--green);font-weight:700}.ending{color:var(--violet);font-style:italic}.legend{color:var(--muted);font-size:.92rem}table{width:100%;border-collapse:collapse;margin:1em 0 1.4em;font-size:.96rem}th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}th{background:var(--blue-bg);color:#18324b}tbody tr:nth-child(even){background:#fafbfd}li{margin:.35em 0}.es{font-weight:650}.fr{color:var(--muted)}.rule{border-left:4px solid var(--blue);padding:10px 16px;background:#f5f9fd;margin:1.1em 0}.lesson{break-inside:avoid}@media(max-width:640px){main{margin:0;padding:24px 18px}h1{font-size:1.65rem}table{font-size:.87rem}th,td{padding:7px}}@media print{body{background:white}main{margin:0;padding:0;max-width:none;box-shadow:none}h2{break-after:avoid}}
+
+/* Thème sombre, avec prise en charge du choix système et du réglage manuel. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme:dark; --ink:#e7edf5; --muted:#aebccd; --blue:#83baff; --blue-bg:#20364c; --green:#83d6a5; --violet:#c3a3ff; --line:#39495b; --paper:#151c25; --page:#0d1218; }
+  :root:not([data-theme="light"]) body { background:var(--page); color:var(--ink); }
+  :root:not([data-theme="light"]) main { background:var(--paper); }
+  :root:not([data-theme="light"]) h1,:root:not([data-theme="light"]) h2,:root:not([data-theme="light"]) h3 { color:#e4edf8; }
+  :root:not([data-theme="light"]) th { background:var(--blue-bg); color:#e4edf8; }
+  :root:not([data-theme="light"]) tbody tr:nth-child(even) { background:#1b2531; }
+  :root:not([data-theme="light"]) .key { background:#202a36; }
+  :root:not([data-theme="light"]) .rule,:root:not([data-theme="light"]) .note { background:#1b2b3a; }
+  :root:not([data-theme="light"]) .card { background:#151c25; }
+  :root:not([data-theme="light"]) .card:hover { background:#1b2b3a; border-color:#54799c; }
+  :root:not([data-theme="light"]) .card strong { color:#e4edf8; }
+  :root:not([data-theme="light"]) a { color:#9bcaff; }
+}
+:root[data-theme="dark"] { color-scheme:dark; --ink:#e7edf5; --muted:#aebccd; --blue:#83baff; --blue-bg:#20364c; --green:#83d6a5; --violet:#c3a3ff; --line:#39495b; --paper:#151c25; --page:#0d1218; }
+:root[data-theme="dark"] body { background:var(--page); color:var(--ink); }
+:root[data-theme="dark"] main { background:var(--paper); }
+:root[data-theme="dark"] h1,:root[data-theme="dark"] h2,:root[data-theme="dark"] h3 { color:#e4edf8; }
+:root[data-theme="dark"] th { background:var(--blue-bg); color:#e4edf8; }
+:root[data-theme="dark"] tbody tr:nth-child(even) { background:#1b2531; }
+:root[data-theme="dark"] .key { background:#202a36; }
+:root[data-theme="dark"] .rule,:root[data-theme="dark"] .note { background:#1b2b3a; }
+:root[data-theme="dark"] .card { background:#151c25; }
+:root[data-theme="dark"] .card:hover { background:#1b2b3a; border-color:#54799c; }
+:root[data-theme="dark"] .card strong { color:#e4edf8; }
+:root[data-theme="dark"] a { color:#9bcaff; }
+:root[data-theme="light"] { color-scheme:light; }
+.theme-toggle { position:fixed; z-index:10; top:14px; right:16px; border:1px solid var(--line); border-radius:999px; padding:9px 14px; background:var(--paper); color:var(--ink); font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; cursor:pointer; box-shadow:0 2px 10px #0002; }
+.theme-toggle:hover { filter:brightness(.96); }
+.theme-toggle:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+@media print { .theme-toggle { display:none; } }
+
+
+/* Barre de navigation toujours visible pendant le défilement. */
+body { padding-top:70px; }
+.page-toolbar { position:fixed; z-index:100; top:0; left:0; right:0; min-height:56px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px max(18px, calc((100vw - 920px)/2)); background:var(--paper); border-bottom:1px solid var(--line); box-shadow:0 2px 10px #00000012; }
+.toolbar-back,.toolbar-home { display:inline-flex; align-items:center; min-height:38px; padding:7px 12px; border:1px solid var(--line); border-radius:8px; color:var(--blue); background:transparent; font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; text-decoration:none; }
+.toolbar-back:hover,.toolbar-home:hover { background:var(--blue-bg); }
+.theme-toggle { position:static; top:auto; right:auto; flex:none; box-shadow:none; }
+@media print { body { padding-top:0; } .page-toolbar { display:none; } }
+
+
+.lesson-nav { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:3em 0 1em; padding-top:20px; border-top:2px solid var(--line); }
+.lesson-nav-link,.lesson-nav-disabled { display:flex; flex-direction:column; justify-content:center; min-height:68px; padding:12px 16px; border:1px solid var(--line); border-radius:10px; text-decoration:none; }
+.lesson-nav-link { background:var(--blue-bg); color:var(--blue); font-weight:650; }
+.lesson-nav-link:hover { filter:brightness(.96); }
+.lesson-nav-disabled { color:var(--muted); background:#f6f8fb; opacity:.72; }
+.lesson-nav-next { text-align:right; align-items:flex-end; }
+@media(max-width:640px) { .lesson-nav { grid-template-columns:1fr; } .lesson-nav-next { text-align:left; align-items:flex-start; } }
+@media print { .lesson-nav { display:none; } }
+:root[data-theme="dark"] .lesson-nav-disabled { background:#1b2531; }
+@media(prefers-color-scheme:dark) { :root:not([data-theme="light"]) .lesson-nav-disabled { background:#1b2531; } }
+
+
+/* Navigation des leçons compacte et toujours accessible en bas de l’écran. */
+body { padding-bottom:68px; }
+.lesson-nav { position:fixed; z-index:90; left:0; right:0; bottom:0; width:100%; display:flex; grid-template-columns:none; align-items:center; justify-content:space-between; gap:12px; margin:0; padding:8px max(16px, calc((100vw - 920px)/2)); border-top:1px solid var(--line); background:var(--paper); box-shadow:0 -2px 10px #00000012; }
+.lesson-nav-link,.lesson-nav-disabled { display:inline-flex; flex-direction:row; align-items:center; justify-content:center; min-height:38px; max-width:48%; padding:7px 12px; border-radius:8px; font-size:14px; line-height:1.2; }
+.lesson-nav-link { white-space:nowrap; }
+.lesson-nav-next { text-align:center; align-items:center; }
+.lesson-nav-disabled { background:#f6f8fb; }
+:root[data-theme="dark"] .lesson-nav-disabled { background:#1b2531; }
+@media(prefers-color-scheme:dark) { :root:not([data-theme="light"]) .lesson-nav-disabled { background:#1b2531; } }
+@media(max-width:640px) { .lesson-nav { display:flex; grid-template-columns:none; gap:8px; padding:7px 12px; } .lesson-nav-link,.lesson-nav-disabled { min-height:36px; max-width:49%; padding:7px 10px; font-size:13px; } .lesson-nav-next { text-align:center; align-items:center; } }
+
+.unit-note{padding:10px 16px;margin:1.2em 0;background:#f5f9fd;border-left:4px solid var(--blue)}:root[data-theme="dark"] .unit-note{background:#1b2b3a}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .unit-note{background:#1b2b3a}}</style></head><body><nav class="page-toolbar" aria-label="Navigation de page"><a class="toolbar-back" href="index.html">← Retour au sommaire</a><button class="theme-toggle" id="theme-toggle" type="button">Mode sombre</button></nav><main><h1>Leçon D — Condition, concession et conséquence</h1><p class="lead">Exprimer une condition avec <i>si</i>, nuancer avec <i>aunque</i> et relier une conséquence avec des conjonctions fréquentes.</p><p class="unit-note"><b>Parcours :</b> conjonctions de coordination et de subordination. Chaque leçon présente les formes utiles, leur emploi et un court entraînement.</p><h2>1. <i>Si</i> : condition réelle ou possible</h2><p>Pour une condition ouverte ou réaliste, on emploie <i>si + présent de l’indicatif</i>. La proposition principale peut être au présent, au futur ou à l’impératif.</p>
+<ul><li><i>Si tienes hambre, hay un mercado cerca.</i> — Si tu as faim, il y a un marché près d’ici.</li><li><i>Si llegamos temprano, visitaremos el museo.</i> — Si nous arrivons tôt, nous visiterons le musée.</li><li><i>Si necesitas ayuda, llámame.</i> — Si tu as besoin d’aide, appelle-moi.</li></ul>
+<h2>2. Hypothèse moins réelle</h2><p>Pour imaginer une situation peu probable ou contraire au présent, on utilise <i>si + imparfait du subjonctif</i>, puis le conditionnel dans la principale.</p>
+<ul><li><i>Si tuviera más tiempo, visitaría Oaxaca.</i> — Si j’avais plus de temps, je visiterais Oaxaca.</li><li><i>Si pudiéramos, nos quedaríamos una noche más.</i> — Si nous le pouvions, nous resterions une nuit de plus.</li></ul>
+<p>Pour parler d’une condition non réalisée dans le passé : <i>si + plus-que-parfait du subjonctif</i> avec le conditionnel passé.</p>
+<ul><li><i>Si hubiéramos salido antes, habríamos llegado a tiempo.</i> — Si nous étions partis plus tôt, nous serions arrivés à l’heure.</li></ul>
+<div class="rule"><b>Erreur fréquente à éviter :</b> après <i>si</i> conditionnel, on ne met normalement ni futur ni conditionnel dans la proposition introduite par <i>si</i> : <i>Si tengo tiempo, iré</i>, pas <i>si tendré tiempo</i>.</div>
+<h2>3. <i>Aunque</i> : « bien que » ou « même si »</h2><p>Avec l’indicatif, le locuteur présente l’information comme réelle ou connue. Avec le subjonctif, il la présente comme hypothétique, incertaine ou sans importance pour la suite.</p>
+<ul><li><i>Aunque llueve, vamos a salir.</i> — Même s’il pleut (et il pleut), nous allons sortir.</li><li><i>Aunque llueva, vamos a salir.</i> — Même s’il pleut (qu’il pleuve ou non), nous allons sortir.</li><li><i>Aunque estaba cansada, siguió caminando.</i> — Bien qu’elle fût fatiguée, elle a continué à marcher.</li></ul>
+<h2>4. Exprimer une conséquence</h2><p><i>Así que</i> relie souvent deux propositions et introduit une conséquence. <i>Por eso</i> est un connecteur adverbial très fréquent, suivi d’une proposition indépendante.</p>
+<ul><li><i>Está lloviendo, así que vamos a tomar un taxi.</i> — Il pleut, alors nous allons prendre un taxi.</li><li><i>Perdí mi mapa; por eso pregunté a un policía.</i> — J’ai perdu mon plan ; c’est pour cela que j’ai demandé à un policier.</li></ul>
+<p><i>Tan… que</i> et <i>tanto/a/os/as… que</i> expriment une conséquence ou un degré :</p>
+<ul><li><i>Había tanta gente que no encontramos mesa.</i> — Il y avait tellement de monde que nous n’avons pas trouvé de table.</li><li><i>El hotel estaba tan lejos que tomamos un taxi.</i> — L’hôtel était si loin que nous avons pris un taxi.</li></ul>
+<h2>Entraînement</h2><ol><li><i>Si ___ (tener) tiempo mañana, te llamaré.</i></li><li><i>Si ___ (tener) más vacaciones, viajaría al sur.</i></li><li>Choisis : <i>Aunque hace / haga frío, vamos a caminar.</i> (le froid est un fait connu.)</li><li>Complète : <i>Perdimos el autobús, así que ___ (tomar) un taxi.</i></li></ol>
+<h3>Réponses</h3><ol><li><i>tengo</i>.</li><li><i>tuviera</i> (ou <i>tuviese</i>).</li><li><i>hace</i>.</li><li><i>tomamos</i>.</li></ol><nav class="lesson-nav" aria-label="Navigation dans les leçons sur les conjonctions"><a class="lesson-nav-link" href="12-subordonnees-temporelles-finales.html" aria-label="Leçon C — Le temps et le but">← Précédente</a><span class="lesson-nav-disabled lesson-nav-next">Fin du parcours</span></nav></main><script>
+(()=>{
+  const root=document.documentElement;
+  const key='spanish-lessons-theme';
+  let saved=null;
+  try { saved=localStorage.getItem(key); } catch(e) {}
+  if(saved==='dark'||saved==='light') root.dataset.theme=saved;
+  const button=document.getElementById('theme-toggle');
+  const label=()=>{
+    const dark=root.dataset.theme ? root.dataset.theme==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    button.textContent=dark?'☀️ Mode clair':'🌙 Mode sombre';
+    button.setAttribute('aria-label',dark?'Activer le thème clair':'Activer le thème sombre');
+    button.setAttribute('aria-pressed',String(dark));
+  };
+  label();
+  button.addEventListener('click',()=>{
+    const dark=root.dataset.theme ? root.dataset.theme==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const next=dark?'light':'dark';
+    root.dataset.theme=next;
+    try { localStorage.setItem(key,next); } catch(e) {}
+    label();
+  });
+})();
+</script></body></html>
